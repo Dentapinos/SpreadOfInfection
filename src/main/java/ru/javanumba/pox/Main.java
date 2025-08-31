@@ -36,7 +36,7 @@ public class Main {
             Thread.sleep(TICK_SIZE);
             moving(tick, field);
             InfectionService.checkInfected(field, humans);
-            InfectionService.updateTheStatusOfInfection(humans);
+            InfectionService.updateStatusOfInfection(humans);
         }
     }
 

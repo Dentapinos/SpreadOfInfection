@@ -41,4 +41,19 @@ public class Human {
             currentTickAfterInfection++;
         }
     }
+
+    /**
+     * Обновляет статус инфицирования
+     */
+    public void updateInfectionStatus() {
+        if (parameters.getInfectionStatus() == InfectionStatus.INFECTED){
+            if (currentTickAfterInfection > parameters.getIncubationTime()){
+                parameters.setInfectionStatus(InfectionStatus.INFECTIOUS);
+            }
+        } else if (parameters.getInfectionStatus() == InfectionStatus.INFECTIOUS){
+            if (currentTickAfterInfection > parameters.getRecoveryTime()){
+                parameters.setInfectionStatus(InfectionStatus.RECOVERED);
+            }
+        }
+    }
 }

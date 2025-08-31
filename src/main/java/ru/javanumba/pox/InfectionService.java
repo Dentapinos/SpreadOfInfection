@@ -59,20 +59,9 @@ public class InfectionService {
         }
     }
 
-    public static void updateTheStatusOfInfection(List<Human> humans) {
+    public static void updateStatusOfInfection(List<Human> humans) {
         for (Human human : humans) {
-            switch (human.getParameters().getInfectionStatus()){
-                case INFECTED: {
-                    if (human.getParameters().getIncubationTime() < human.getCurrentTickAfterInfection()){
-                        human.getParameters().setInfectionStatus(InfectionStatus.INFECTIOUS);
-                    }
-                }
-                case INFECTIOUS: {
-                    if (human.getParameters().getRecoveryTime() < human.getCurrentTickAfterInfection()){
-                        human.getParameters().setInfectionStatus(InfectionStatus.RECOVERED);
-                    }
-                }
-            }
+            human.updateInfectionStatus();
         }
     }
 }

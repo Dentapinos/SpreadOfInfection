@@ -90,6 +90,4 @@ public class ParametersHuman {
     public void updateOldPositionY() {
         this.oldPositionY = positionY;
     }
-
-
 }
