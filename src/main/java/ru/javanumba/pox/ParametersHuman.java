@@ -7,17 +7,14 @@ import java.util.Random;
  */
 public class ParametersHuman {
 
-    private final double coughThreshold;       // Частота кашля
+    private boolean coughThreshold;       // Частота кашля(кашляет ли сейчас)
     private boolean breathThreshold;      // Частота дыхания(дышит ли сейчас)
     private int accelerationDivisor;  // Вероятность ускорения
     private final int recoveryTime;             // Время выздоровления (тиков)
     private final int infectionRadius;          // Радиус заражения (не по диагонали)
     private final int incubationTime;            // Время инкубации (тиков)
 
-    public ParametersHuman(double coughThreshold, int accelerationDivisor,
-                           int recoveryTime, int infectionRadius, int incubationTime) {
-        this.coughThreshold = coughThreshold;
-        this.breathThreshold = breathThreshold;
+    public ParametersHuman( int accelerationDivisor, int recoveryTime, int infectionRadius, int incubationTime) {
         this.accelerationDivisor = accelerationDivisor;
         this.recoveryTime = recoveryTime;
         this.infectionRadius = infectionRadius;
@@ -26,7 +23,7 @@ public class ParametersHuman {
 
     // Геттеры
 
-    public double getCoughThreshold() {
+    public boolean getCoughThreshold() {
         return coughThreshold;
     }
 
@@ -59,4 +56,11 @@ public class ParametersHuman {
         Random random = new Random();
         this.breathThreshold = random.nextBoolean();
     }
+
+    public void setCough() {
+        Random random = new Random();
+        this.coughThreshold = random.nextBoolean();
+    }
+
+
 }

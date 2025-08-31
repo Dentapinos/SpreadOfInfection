@@ -21,17 +21,28 @@ public class InfectionService {
             for (int i = leftTopY; i <= rightBottomY; i++) {
                 for (int j = leftTopX; j <= rightBottomX; j++) {
                     if (field[i][j] == susceptible) {
+                        human.getParametersHuman().setCough();
+                        // если не кашляет то другого проверяем
+                        System.out.println("Есть разносчик");
+                        if (!human.getParametersHuman().getCoughThreshold()) {
+                            System.out.println("Не кашляет сейчас");
+                            break;
+                        } else {
+                            System.out.println("Кашляет");
+                        }
+
                         //заражаем
                         for (Human currentSuceptibleHuman : humans){
                             if (currentSuceptibleHuman.getInfectionStatus() == InfectionStatus.SUSCEPTIBLE) {
                                 if (currentSuceptibleHuman.getPositionX() == j && currentSuceptibleHuman.getPositionY() == i) {
-                                    System.out.println("==================================================== мог бы заразится но не дышал заразили");
                                     currentSuceptibleHuman.getParametersHuman().setBreath();
                                     if (currentSuceptibleHuman.getParametersHuman().getBreathThreshold()){
                                         currentSuceptibleHuman.setInfectionStatus(InfectionStatus.INFECTED);
                                         System.out.println("====================================================заразили");
                                         System.out.println("Позиция Подверженного: x=" + j + " y=" + i );
                                         System.out.println("Позиция заражающего: x=" + human.getPositionX() + " y=" + human.getPositionY());
+                                    } else {
+                                        System.out.println("==================================================== мог бы заразится но не дышал и не заразился");
                                     }
                                     break;
                                 }

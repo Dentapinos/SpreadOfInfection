@@ -99,25 +99,25 @@ public class AnimatedHumanInField extends JPanel {
         // 1. Susceptible
         g.drawImage(iconSusceptible, x, y - iconSize + 4, iconSize, iconSize, null);
         x += iconSize + 5;
-        g.drawString(String.valueOf(countSusceptible), x, y);
-        x += 30;
+        g.drawString("Подвержены: " + countSusceptible, x, y);
+        x += 130;
 
         // 2. Infected
         g.drawImage(iconInfected, x, y - iconSize + 4, iconSize, iconSize, null);
         x += iconSize + 5;
-        g.drawString(String.valueOf(countInfected), x, y);
-        x += 30;
+        g.drawString("Заражены: " + countInfected, x, y);
+        x += 130;
 
         // 3. Infectious
         g.drawImage(iconInfectious, x, y - iconSize + 4, iconSize, iconSize, null);
         x += iconSize + 5;
-        g.drawString(String.valueOf(countInfectious), x, y);
-        x += 30;
+        g.drawString("Заразные: " + countInfectious, x, y);
+        x += 130;
 
         // 4. Recovered
         g.drawImage(iconRecovered, x, y - iconSize + 4, iconSize, iconSize, null);
         x += iconSize + 5;
-        g.drawString(String.valueOf(countRecovered), x, y);
+        g.drawString("Выздоровели/Иммунитет: " + countRecovered, x, y);
     }
 
     // Подсчёт количества клеток с заданным значением
