@@ -34,7 +34,7 @@ public class Main {
         for (int i = 0; i < 100; i++) {
             Thread.sleep(TICK_SIZE);
             moving(tick, field);
-            InfectionService.isInfected(field, humans);
+            InfectionService.checkInfected(field, humans);
         }
     }
 

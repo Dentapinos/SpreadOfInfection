@@ -1,18 +1,20 @@
 package ru.javanumba.pox;
 
+import java.util.Random;
+
 /**
  * Параметры человека, влияющие на поведение и состояние.
  */
 public class ParametersHuman {
 
     private final double coughThreshold;       // Частота кашля
-    private final double breathThreshold;      // Частота дыхания
+    private boolean breathThreshold;      // Частота дыхания(дышит ли сейчас)
     private int accelerationDivisor;  // Вероятность ускорения
     private final int recoveryTime;             // Время выздоровления (тиков)
     private final int infectionRadius;          // Радиус заражения (не по диагонали)
     private final int incubationTime;            // Время инкубации (тиков)
 
-    public ParametersHuman(double coughThreshold, double breathThreshold, int accelerationDivisor,
+    public ParametersHuman(double coughThreshold, int accelerationDivisor,
                            int recoveryTime, int infectionRadius, int incubationTime) {
         this.coughThreshold = coughThreshold;
         this.breathThreshold = breathThreshold;
@@ -28,7 +30,7 @@ public class ParametersHuman {
         return coughThreshold;
     }
 
-    public double getBreathThreshold() {
+    public boolean getBreathThreshold() {
         return breathThreshold;
     }
 
@@ -50,5 +52,11 @@ public class ParametersHuman {
 
     public void setAccelerationDivisor(int accelerationDivisor) {
         this.accelerationDivisor = accelerationDivisor;
+    }
+
+
+    public void setBreath() {
+        Random random = new Random();
+        this.breathThreshold = random.nextBoolean();
     }
 }

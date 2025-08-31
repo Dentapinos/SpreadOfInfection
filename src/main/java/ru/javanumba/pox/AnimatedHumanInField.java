@@ -2,6 +2,7 @@ package ru.javanumba.pox;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Objects;
 
 /**
  * Панель для визуализации поля с людьми.
@@ -15,57 +16,136 @@ public class AnimatedHumanInField extends JPanel {
 
     private JFrame frame;
 
-    /**
-     * Конструктор панели с данными поля.
-     *
-     * @param data двумерный массив с данными поля
-     */
+    // Новые поля для информации сверху
+    private static int tick = 0;
+
+    // Иконки для информации сверху — можно переиспользовать те же иконки, что и в поле
+    private final Image iconBarrier = new ImageIcon(Objects.requireNonNull(getClass().getResource("/icons/icon_BARRIER.png"))).getImage();
+    private final Image iconSusceptible = new ImageIcon(Objects.requireNonNull(getClass().getResource("/icons/icon_SUSCEPTIBLE.png"))).getImage();
+    private final Image iconInfected = new ImageIcon(Objects.requireNonNull(getClass().getResource("/icons/icon_INFECTED.png"))).getImage();
+    private final Image iconInfectious = new ImageIcon(Objects.requireNonNull(getClass().getResource("/icons/icon_INFECTIOUS.png"))).getImage();
+    private final Image iconRecovered = new ImageIcon(Objects.requireNonNull(getClass().getResource("/icons/icon_RECOVERED.png"))).getImage();
+
+    // Размер строки информации сверху
+    private final int infoHeight = 30;
+
     public AnimatedHumanInField(int[][] data) {
         this.data = data;
         this.rows = data.length;
         this.cols = data[0].length;
 
-        setPreferredSize(new Dimension(cols * cellSize, rows * cellSize));
+        // Добавляем высоту для строки информации сверху
+        setPreferredSize(new Dimension(cols * cellSize, rows * cellSize + infoHeight));
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
+        // Сначала рисуем строку информации сверху
+        drawInfoLine(g);
+
+        // Смещаем начало отрисовки поля вниз на infoHeight
+        int yOffset = infoHeight;
+
         // Отрисовка клеток
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
                 int value = data[row][col];
-                Color color = getColorByValue(value);
 
-                if (color != null) {
-                    g.setColor(color);
-                    g.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
-                }
+                Image icon = getIconByValue(value);
 
                 // Граница ячейки
                 g.setColor(Color.BLACK);
-                g.drawRect(col * cellSize, row * cellSize, cellSize, cellSize);
+                g.drawRect(col * cellSize, yOffset + row * cellSize, cellSize, cellSize);
+
+                if (icon != null) {
+                    int x = col * cellSize;
+                    int y = yOffset + row * cellSize;
+                    g.drawImage(icon, x, y, cellSize, cellSize, null);
+                }
             }
         }
     }
 
-    /**
-     * Возвращает цвет для значения клетки.
-     *
-     * @param val значение клетки
-     * @return цвет или null, если пусто
-     */
-    private Color getColorByValue(int val) {
-        return switch (val) {
-            case -1 -> Color.GRAY;
-            case 0 -> null;
-            case 1 -> Color.BLUE;
-            case 2 -> Color.ORANGE;
-            case 3 -> Color.RED;
-            case 4 -> Color.GREEN;
+    private void drawInfoLine(Graphics g) {
+        // Заливка фона строки информации (по желанию)
+        g.setColor(Color.WHITE);
+        g.fillRect(0, 0, getWidth(), infoHeight);
+
+        g.setColor(Color.BLACK);
+        g.setFont(new Font("Arial", Font.BOLD, 14));
+
+        int x = 5;
+        int y = 20; // базовая линия текста (пример)
+
+        // Рисуем "Tick: N"
+        g.drawString("Tick: " + tick, x, y);
+        x += 70;
+
+        // Подсчёт количества для каждого типа
+        int countBarrier = countValue(-1);
+        int countSusceptible = countValue(1);
+        int countInfected = countValue(2);
+        int countInfectious = countValue(3);
+        int countRecovered = countValue(4);
+
+        // Размер иконки в info line (можно меньше cellSize)
+        int iconSize = 20;
+
+        // Рисуем иконку + количество для 4 типов (например: Susceptible, Infected, Infectious, Recovered)
+        // Если нужно Barrier тоже, добавьте
+
+        // 1. Susceptible
+        g.drawImage(iconSusceptible, x, y - iconSize + 4, iconSize, iconSize, null);
+        x += iconSize + 5;
+        g.drawString(String.valueOf(countSusceptible), x, y);
+        x += 30;
+
+        // 2. Infected
+        g.drawImage(iconInfected, x, y - iconSize + 4, iconSize, iconSize, null);
+        x += iconSize + 5;
+        g.drawString(String.valueOf(countInfected), x, y);
+        x += 30;
+
+        // 3. Infectious
+        g.drawImage(iconInfectious, x, y - iconSize + 4, iconSize, iconSize, null);
+        x += iconSize + 5;
+        g.drawString(String.valueOf(countInfectious), x, y);
+        x += 30;
+
+        // 4. Recovered
+        g.drawImage(iconRecovered, x, y - iconSize + 4, iconSize, iconSize, null);
+        x += iconSize + 5;
+        g.drawString(String.valueOf(countRecovered), x, y);
+    }
+
+    // Подсчёт количества клеток с заданным значением
+    private int countValue(int val) {
+        int count = 0;
+        for (int[] row : data) {
+            for (int cell : row) {
+                if (cell == val) count++;
+            }
+        }
+        return count;
+    }
+
+    // Метод для получения иконки по значению (оставляем ваш)
+    private Image getIconByValue(int value) {
+        return switch (value) {
+            case -1 -> iconBarrier;
+            case 1 -> iconSusceptible;
+            case 2 -> iconInfected;
+            case 3 -> iconInfectious;
+            case 4 -> iconRecovered;
             default -> null;
         };
+    }
+
+    // Метод для обновления тика
+    public void setTick(int tick) {
+        this.tick = tick;
     }
 
     /**
@@ -92,6 +172,7 @@ public class AnimatedHumanInField extends JPanel {
      * Должен вызываться из EDT.
      */
     public void repaintField() {
+        tick++;
         SwingUtilities.invokeLater(() -> {
             repaint();
         });

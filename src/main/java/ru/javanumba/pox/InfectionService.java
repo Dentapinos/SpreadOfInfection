@@ -4,7 +4,7 @@ import java.util.List;
 
 public class InfectionService {
 
-    public static void isInfected(int[][] field, List<Human> humans) {
+    public static void checkInfected(int[][] field, List<Human> humans) {
 
         int susceptible = InfectionStatus.SUSCEPTIBLE.getColor();
 
@@ -25,10 +25,14 @@ public class InfectionService {
                         for (Human currentSuceptibleHuman : humans){
                             if (currentSuceptibleHuman.getInfectionStatus() == InfectionStatus.SUSCEPTIBLE) {
                                 if (currentSuceptibleHuman.getPositionX() == j && currentSuceptibleHuman.getPositionY() == i) {
-                                    currentSuceptibleHuman.setInfectionStatus(InfectionStatus.INFECTED);
-                                    System.out.println("====================================================заразили");
-                                    System.out.println("Позиция Подверженного: x=" + j + " y=" + i );
-                                    System.out.println("Позиция заражающего: x=" + human.getPositionX() + " y=" + human.getPositionY());
+                                    System.out.println("==================================================== мог бы заразится но не дышал заразили");
+                                    currentSuceptibleHuman.getParametersHuman().setBreath();
+                                    if (currentSuceptibleHuman.getParametersHuman().getBreathThreshold()){
+                                        currentSuceptibleHuman.setInfectionStatus(InfectionStatus.INFECTED);
+                                        System.out.println("====================================================заразили");
+                                        System.out.println("Позиция Подверженного: x=" + j + " y=" + i );
+                                        System.out.println("Позиция заражающего: x=" + human.getPositionX() + " y=" + human.getPositionY());
+                                    }
                                     break;
                                 }
                             }
@@ -41,16 +45,13 @@ public class InfectionService {
 
     public static void main(String[] args) {
 
-
         int[][] staticField = getStaticField();
         Human human1 = new Human(PredictableDataSet.get(), InfectionStatus.SUSCEPTIBLE, 0, 0, staticField);
         Human human11 = new Human(PredictableDataSet.get(), InfectionStatus.SUSCEPTIBLE, 0, 2, staticField);
         Human human2 = new Human(PredictableDataSet.get(), InfectionStatus.INFECTIOUS, 2, 2, staticField);
 
 
-        isInfected(staticField, List.of(human1, human11, human2));
-
-
+        checkInfected(staticField, List.of(human1, human11, human2));
     }
 
     public static int[][] getStaticField() {
