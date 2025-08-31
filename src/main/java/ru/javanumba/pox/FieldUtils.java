@@ -62,10 +62,10 @@ public class FieldUtils {
      * @param field двумерное пространство
      */
     public static void setHumanInPosition(Human human, int[][] field) {
-        if (human.getOldPositionX() != UNUSED_VALUE && human.getOldPositionY() != UNUSED_VALUE) {
-            field[human.getOldPositionY()][human.getOldPositionX()] = 0;
+        if (human.getParameters().getOldPositionX() != UNUSED_VALUE && human.getParameters().getOldPositionY() != UNUSED_VALUE) {
+            field[human.getParameters().getOldPositionY()][human.getParameters().getOldPositionX()] = 0;
         }
-        field[human.getPositionY()][human.getPositionX()] = human.getColorIndex();
+        field[human.getParameters().getPositionY()][human.getParameters().getPositionX()] = human.getParameters().getColorIndex();
     }
 }
 

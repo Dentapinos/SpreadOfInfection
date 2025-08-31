@@ -69,7 +69,7 @@ public class AnimatedHumanInField extends JPanel {
     }
 
     private void drawInfoLine(Graphics g) {
-        // Заливка фона строки информации (по желанию)
+        // Заливка фона строки информации
         g.setColor(Color.WHITE);
         g.fillRect(0, 0, getWidth(), infoHeight);
 
@@ -84,7 +84,6 @@ public class AnimatedHumanInField extends JPanel {
         x += 70;
 
         // Подсчёт количества для каждого типа
-        int countBarrier = countValue(-1);
         int countSusceptible = countValue(1);
         int countInfected = countValue(2);
         int countInfectious = countValue(3);

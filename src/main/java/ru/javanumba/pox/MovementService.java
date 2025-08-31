@@ -3,7 +3,7 @@ package ru.javanumba.pox;
 import java.util.Random;
 
 /**
- * Сервис, отвечающий за движение человека по полю.
+ * Сервис, отвечающий за движение человека в двумерном пространстве.
  */
 public class MovementService {
 
@@ -31,10 +31,10 @@ public class MovementService {
 
         setAcceleration();
 
-        int currentX = human.getPositionX();
-        int currentY = human.getPositionY();
+        int currentX = human.getParameters().getPositionX();
+        int currentY = human.getParameters().getPositionY();
 
-        int steps = human.getParametersHuman().getAccelerationDivisor(); // количество шагов за один ход
+        int steps = human.getParameters().getCurrentSpeed(); // количество шагов за один ход
 
         int newX = currentX;
         int newY = currentY;
@@ -48,32 +48,32 @@ public class MovementService {
                 newY = nextY;
             } else {
                 // Столкновение или граница — остановиться на последней доступной позиции
-                human.getParametersHuman().setAccelerationDivisor(1);
+                human.getParameters().setAccelerationDivisor(1);
                 break;
             }
         }
 
         if (newX != currentX || newY != currentY) {
-            human.updateOldPositionX();
-            human.updateOldPositionY();
-            human.setPositionX(newX);
-            human.setPositionY(newY);
+            human.getParameters().updateOldPositionX();
+            human.getParameters().updateOldPositionY();
+            human.getParameters().setPositionX(newX);
+            human.getParameters().setPositionY(newY);
             FieldUtils.setHumanInPosition(human, field);
         } else {
-            human.setOldPositionX(FieldUtils.UNUSED_VALUE);
-            human.setOldPositionY(FieldUtils.UNUSED_VALUE);
+            human.getParameters().setOldPositionX(FieldUtils.UNUSED_VALUE);
+            human.getParameters().setOldPositionY(FieldUtils.UNUSED_VALUE);
         }
     }
 
     //добавляем ускорение
     private void setAcceleration(){
         //ускорится ли
-        if (human.getParametersHuman().getAccelerationDivisor() == 1){
+        if (human.getParameters().getAccelerationDivisor() == 1){
             int probability = (int) (rand.nextDouble() * 10);
             switch (probability / 3){
-                case 1 -> human.getParametersHuman().setAccelerationDivisor(human.getParametersHuman().getAccelerationDivisor() + 1);
-                case 2 -> human.getParametersHuman().setAccelerationDivisor(human.getParametersHuman().getAccelerationDivisor() + 2);
-                case 3 -> human.getParametersHuman().setAccelerationDivisor(human.getParametersHuman().getAccelerationDivisor() + 3);
+                case 1 -> human.getParameters().setAccelerationDivisor(human.getParameters().getAccelerationDivisor() + 1);
+                case 2 -> human.getParameters().setAccelerationDivisor(human.getParameters().getAccelerationDivisor() + 2);
+                case 3 -> human.getParameters().setAccelerationDivisor(human.getParameters().getAccelerationDivisor() + 3);
             }
         }
     }

@@ -19,6 +19,12 @@ public class Tick {
         }
     }
 
+    public void updateTick(){
+        for (Human human : humans) {
+            human.incrementCurrentTick();
+        }
+    }
+
     /**
      * Подписывает человека на обновления.
      *

@@ -11,6 +11,7 @@ public class Main {
     private static final int MAX_ROWS = Settings.MAX_ROWS;
     private static final int MAX_COLS = Settings.MAX_COLS;
     private static final long TICK_SIZE = Settings.TICK_SIZE;
+    private static final long COUNT_TICKS = 1000;
 
     private static AnimatedHumanInField animatedHumanInField;
 
@@ -31,10 +32,11 @@ public class Main {
         FieldUtils.printField(field);
 
         // Основной цикл движения
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i < COUNT_TICKS; i++) {
             Thread.sleep(TICK_SIZE);
             moving(tick, field);
             InfectionService.checkInfected(field, humans);
+            InfectionService.updateTheStatusOfInfection(humans);
         }
     }
 
@@ -45,10 +47,62 @@ public class Main {
      * @return список людей
      */
     private static List<Human> getHumans(int[][] field) {
-        Human human1 = new Human(PredictableDataSet.get(), InfectionStatus.SUSCEPTIBLE, 0, 0, field);
-        Human human2 = new Human(PredictableDataSet.get(), InfectionStatus.INFECTED, MAX_COLS - 1, 0, field);
-        Human human3 = new Human(PredictableDataSet.get(), InfectionStatus.INFECTIOUS, 0, MAX_ROWS - 1, field);
-        Human human4 = new Human(PredictableDataSet.get(), InfectionStatus.RECOVERED, MAX_COLS - 1, MAX_ROWS - 1, field);
+        ParametersHuman parametersHuman1 = new ParametersHuman(
+                InfectionStatus.SUSCEPTIBLE,
+                0.3,
+                0.8,
+                0.4,
+                2,
+                Settings.RECOVERY_TIME,
+                Settings.INCUBATION_TIME,
+                0,
+                0,
+                1221
+        );
+
+        ParametersHuman parametersHuman2 = new ParametersHuman(
+                InfectionStatus.INFECTED,
+                0.3,
+                0.8,
+                0.4,
+                2,
+                Settings.RECOVERY_TIME,
+                Settings.INCUBATION_TIME,
+                MAX_COLS -1,
+                0,
+                1222
+        );
+
+        ParametersHuman parametersHuman3 = new ParametersHuman(
+                InfectionStatus.INFECTIOUS,
+                0.3,
+                0.8,
+                0.4,
+                2,
+                Settings.RECOVERY_TIME,
+                Settings.INCUBATION_TIME,
+                0,
+                MAX_ROWS - 1,
+                1223
+        );
+
+        ParametersHuman parametersHuman4 = new ParametersHuman(
+                InfectionStatus.RECOVERED,
+                0.3,
+                0.8,
+                0.4,
+                2,
+                Settings.RECOVERY_TIME,
+                Settings.INCUBATION_TIME,
+                MAX_COLS -1,
+                MAX_ROWS - 1,
+                1222
+        );
+
+        Human human1 = new Human(parametersHuman1, field);
+        Human human2 = new Human(parametersHuman2, field);
+        Human human3 = new Human(parametersHuman3, field);
+        Human human4 = new Human(parametersHuman4, field);
 
         return new ArrayList<>(List.of(human1, human2, human3, human4));
     }
@@ -73,7 +127,7 @@ public class Main {
      */
     private static void moving(Tick tick, int[][] field) throws InterruptedException {
         tick.move();  //обновление положения людей
-
+        tick.updateTick(); //обновление количества тиков которое прошел человек
         animatedHumanInField.repaintField();  // обновление двумерного пространства
 //        FieldUtils.printField(field);
     }

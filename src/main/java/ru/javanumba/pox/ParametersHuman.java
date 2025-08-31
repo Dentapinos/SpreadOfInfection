@@ -1,65 +1,94 @@
 package ru.javanumba.pox;
 
+import lombok.Data;
+
 import java.util.Random;
 
 /**
  * Параметры человека, влияющие на поведение и состояние.
  */
+@Data
 public class ParametersHuman {
 
-    private boolean coughThreshold;       // Частота кашля(кашляет ли сейчас)
-    private boolean breathThreshold;      // Частота дыхания(дышит ли сейчас)
-    private int accelerationDivisor;  // Вероятность ускорения
-    private final int recoveryTime;             // Время выздоровления (тиков)
-    private final int infectionRadius;          // Радиус заражения (не по диагонали)
-    private final int incubationTime;            // Время инкубации (тиков)
+    private InfectionStatus infectionStatus;
+    private Random personalRandomBehaviorGenerator;
 
-    public ParametersHuman( int accelerationDivisor, int recoveryTime, int infectionRadius, int incubationTime) {
+    private double coughThreshold;       // Частота кашля
+    private double breathThreshold;      // Частота дыхания
+    private double accelerationDivisor;      // Вероятность ускорения
+    private final int infectionRadius;    // Радиус заражения (не по диагонали)
+
+    private final int recoveryTime;       // Время выздоровления (тиков)
+    private final int incubationTime;     // Время инкубации (тиков)
+
+    private int positionX;
+    private int positionY;
+    private int oldPositionX = FieldUtils.UNUSED_VALUE;
+    private int oldPositionY = FieldUtils.UNUSED_VALUE;
+    private int currentSpeed = 1;  // количество шагов за один ход
+
+    public ParametersHuman(InfectionStatus infectionStatus, double coughThreshold, double breathThreshold, double accelerationDivisor, int infectionRadius, int recoveryTime, int incubationTime, int positionX, int positionY, long seed) {
+        this.infectionStatus = infectionStatus;
+        this.coughThreshold = coughThreshold;
+        this.breathThreshold = breathThreshold;
         this.accelerationDivisor = accelerationDivisor;
-        this.recoveryTime = recoveryTime;
         this.infectionRadius = infectionRadius;
+        this.recoveryTime = recoveryTime;
         this.incubationTime = incubationTime;
+        this.positionX = positionX;
+        this.positionY = positionY;
+        this.personalRandomBehaviorGenerator = new Random(seed);
     }
 
-    // Геттеры
-
-    public boolean getCoughThreshold() {
-        return coughThreshold;
+    /**
+     * Кашляет ли в данный момент
+     */
+    public boolean isCough(){
+        double randomValue = personalRandomBehaviorGenerator.nextDouble();
+        return randomValue <= coughThreshold;
     }
 
-    public boolean getBreathThreshold() {
-        return breathThreshold;
+    /**
+     * Дышит ли в данный момент
+     */
+    public boolean isBreath(){
+        double randomValue = personalRandomBehaviorGenerator.nextDouble();
+        return randomValue <= breathThreshold;
     }
 
-    public int getAccelerationDivisor() {
-        return accelerationDivisor;
+    /**
+     * Ускорится ли в данный момент, если да, то текущая скорость {@code currentSpeed} увеличится на 1,
+     * но не более чем на 3 в общем
+     */
+    public int getCurrentSpeed(){
+        double randomValue = personalRandomBehaviorGenerator.nextDouble();
+        if (randomValue <= accelerationDivisor){
+            if (currentSpeed < 3) {
+                currentSpeed++;
+            }
+        }
+        return currentSpeed;
     }
 
-    public int getRecoveryTime() {
-        return recoveryTime;
+    /**
+     * Возвращает цветовой индекс, соответствующий статусу инфекции.
+     */
+    public int getColorIndex() {
+        return infectionStatus.getColor();
     }
 
-    public int getInfectionRadius() {
-        return infectionRadius;
+    /**
+     * Обновляет старую позицию X текущей позицией.
+     */
+    public void updateOldPositionX() {
+        this.oldPositionX = positionX;
     }
 
-    public int getIncubationTime() {
-        return incubationTime;
-    }
-
-    public void setAccelerationDivisor(int accelerationDivisor) {
-        this.accelerationDivisor = accelerationDivisor;
-    }
-
-
-    public void setBreath() {
-        Random random = new Random();
-        this.breathThreshold = random.nextBoolean();
-    }
-
-    public void setCough() {
-        Random random = new Random();
-        this.coughThreshold = random.nextBoolean();
+    /**
+     * Обновляет старую позицию Y текущей позицией.
+     */
+    public void updateOldPositionY() {
+        this.oldPositionY = positionY;
     }
 
 
