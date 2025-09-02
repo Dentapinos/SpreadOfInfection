@@ -2,7 +2,6 @@ package ru.javanumba.pox;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Основной класс для запуска симуляции движения людей в двумерном пространстве.
@@ -11,8 +10,13 @@ public class StartSimulation {
 
     private static final int MAX_ROWS = Settings.MAX_ROWS;
     private static final int MAX_COLS = Settings.MAX_COLS;
-    private static final long TICK_SIZE = Settings.TICK_SIZE;
+    private static final long TICK_SIZE = Settings.TICK_SIZE_MILLISECONDS;
     private static final long COUNT_TICKS = Settings.COUNT_TICKS;
+
+    private static final int QUANTITY_SUSCEPTIBLE = Settings.SUSCEPTIBLE;
+    private static final int QUANTITY_INFECTED = Settings.INFECTED;
+    private static final int QUANTITY_INFECTIOUS = Settings.INFECTIOUS;
+    private static final int QUANTITY_RECOVERED = Settings.RECOVERED;
 
     private static AnimatedHumanInField animatedHumanInField;
     private static final List<DataInfections> INFECTIONS_DATA_FOR_TICKS = new ArrayList<>(Settings.COUNT_TICKS);
@@ -21,7 +25,7 @@ public class StartSimulation {
         int[][] field = FieldUtils.getField(MAX_ROWS, MAX_COLS);
 
         Tick tick = new Tick();
-        List<Human> humans = HumanGenerator.generateHumans(field, 100,30,1,1);
+        List<Human> humans = HumanGenerator.generateHumans(field, QUANTITY_SUSCEPTIBLE, QUANTITY_INFECTED, QUANTITY_INFECTIOUS, QUANTITY_RECOVERED);
         subscribe(humans, tick);
 
         animatedHumanInField = new AnimatedHumanInField(field);

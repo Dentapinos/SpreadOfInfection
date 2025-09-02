@@ -119,7 +119,16 @@ public class AnimatedHumanInField extends JPanel {
         g.drawString("Выздоровели/Иммунитет: " + countRecovered, x, y);
     }
 
-
+    // Подсчёт количества клеток с заданным значением
+    private int countValue(int val) {
+        int count = 0;
+        for (int[] row : data) {
+            for (int cell : row) {
+                if (cell == val) count++;
+            }
+        }
+        return count;
+    }
 
     // Метод для получения иконки по значению (оставляем ваш)
     private Image getIconByValue(int value) {
@@ -131,6 +140,11 @@ public class AnimatedHumanInField extends JPanel {
             case 4 -> iconRecovered;
             default -> null;
         };
+    }
+
+    // Метод для обновления тика
+    public void setTick(int tick) {
+        this.tick = tick;
     }
 
     /**
@@ -154,7 +168,6 @@ public class AnimatedHumanInField extends JPanel {
 
     /**
      * Обновляет данные поля и перерисовывает панель.
-     * Должен вызываться из EDT.
      */
     public void repaintField() {
         tick++;
