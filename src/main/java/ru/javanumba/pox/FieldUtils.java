@@ -1,5 +1,7 @@
 package ru.javanumba.pox;
 
+import java.util.List;
+
 /**
  * Утилитарный класс для работы c двумерным пространством.
  */
@@ -77,6 +79,27 @@ public class FieldUtils {
             field[human.getPosition().getOldPositionY()][human.getPosition().getOldPositionX()] = 0;
         }
         field[human.getPosition().getPositionY()][human.getPosition().getPositionX()] = human.getIndexInfection();
+    }
+
+    // Подсчёт количества клеток с заданным значением
+    public static int countValue(int[][] field, int val) {
+        int count = 0;
+        for (int[] row : field) {
+            for (int cell : row) {
+                if (cell == val) count++;
+            }
+        }
+        return count;
+    }
+
+    public static void printListDataInfections(List<DataInfections> dataInfections) {
+        for (DataInfections dataInfection : dataInfections) {
+            System.out.println("<====Tick " + (dataInfection.getTick() + 1) + "====>");
+            System.out.println("\u001b[34mПодвержены: " + dataInfection.getSusceptible() + "\u001b[0m");
+            System.out.println("\u001b[33mЗаражены: " + dataInfection.getInfected() + "\u001b[0m");
+            System.out.println("\u001b[31mЗаразные: " + dataInfection.getInfectious() + "\u001b[0m");
+            System.out.println("\u001b[32mВыздоровели: " + dataInfection.getRecovered() + "\u001b[0m");
+        }
     }
 }
 

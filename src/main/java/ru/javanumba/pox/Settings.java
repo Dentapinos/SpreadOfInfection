@@ -9,7 +9,7 @@ public class Settings {
     public static final int MAX_ROWS = 10;
     public static final int MAX_COLS = 20;
     public static final long TICK_SIZE = 500;
-    public static final long COUNT_TICKS = 1000;
+    public static final int COUNT_TICKS = 10;
 
     public static final int RECOVERY_TIME = 50;
     public static final int INCUBATION_TIME = 30;

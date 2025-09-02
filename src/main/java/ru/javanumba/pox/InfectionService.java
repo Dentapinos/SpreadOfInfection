@@ -58,6 +58,7 @@ public class InfectionService {
                 if (currentSuceptibleHuman.getInfectionsParams().isBreath()) {
                     currentSuceptibleHuman.getInfectionsParams().setInfectionStatus(InfectionStatus.INFECTED);
                     System.out.println("Human id=" + currentSuceptibleHuman.getId() + " **Заразился** ");
+
                 } else {
                     System.out.println("Human id="  + currentSuceptibleHuman.getId() + " ++Hе заразился, так как не дышал++");
                 }

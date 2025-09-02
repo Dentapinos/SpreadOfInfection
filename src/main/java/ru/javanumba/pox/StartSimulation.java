@@ -1,6 +1,8 @@
 package ru.javanumba.pox;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Основной класс для запуска симуляции движения людей в двумерном пространстве.
@@ -13,6 +15,7 @@ public class StartSimulation {
     private static final long COUNT_TICKS = Settings.COUNT_TICKS;
 
     private static AnimatedHumanInField animatedHumanInField;
+    private static final List<DataInfections> INFECTIONS_DATA_FOR_TICKS = new ArrayList<>(Settings.COUNT_TICKS);
 
     public static void main(String[] args) throws InterruptedException {
         int[][] field = FieldUtils.getField(MAX_ROWS, MAX_COLS);
@@ -27,10 +30,13 @@ public class StartSimulation {
 
         // Основной цикл симуляции
         for (int i = 0; i < COUNT_TICKS; i++) {
+            addDataInfections(field, i);
             Thread.sleep(TICK_SIZE);
             moving(tick);
             InfectionService.checkInfected(field, humans);
         }
+
+        FieldUtils.printListDataInfections(INFECTIONS_DATA_FOR_TICKS);
     }
 
     /**
@@ -54,6 +60,18 @@ public class StartSimulation {
         tick.move();  //обновление положения людей
         tick.updateTick(); //обновление количества тиков которое прошел человек
         animatedHumanInField.repaintField();  // обновление двумерного пространства
+    }
+
+    private static void addDataInfections(int[][] field, int currentTick){
+        DataInfections dataInfections = DataInfections.builder()
+                .susceptible(FieldUtils.countValue(field, InfectionStatus.SUSCEPTIBLE.getIndex()))
+                .infected(FieldUtils.countValue(field, InfectionStatus.INFECTED.getIndex()))
+                .infectious(FieldUtils.countValue(field, InfectionStatus.INFECTIOUS.getIndex()))
+                .recovered(FieldUtils.countValue(field, InfectionStatus.RECOVERED.getIndex()))
+                .tick(currentTick)
+                .build();
+
+        INFECTIONS_DATA_FOR_TICKS.add(dataInfections);
     }
 }
 

@@ -84,10 +84,10 @@ public class AnimatedHumanInField extends JPanel {
         x += 70;
 
         // Подсчёт количества для каждого типа
-        int countSusceptible = countValue(1);
-        int countInfected = countValue(2);
-        int countInfectious = countValue(3);
-        int countRecovered = countValue(4);
+        int countSusceptible = FieldUtils.countValue(data, 1);
+        int countInfected = FieldUtils.countValue(data, 2);
+        int countInfectious = FieldUtils.countValue(data, 3);
+        int countRecovered = FieldUtils.countValue(data, 4);
 
         // Размер иконки в info line (можно меньше cellSize)
         int iconSize = 20;
@@ -119,16 +119,7 @@ public class AnimatedHumanInField extends JPanel {
         g.drawString("Выздоровели/Иммунитет: " + countRecovered, x, y);
     }
 
-    // Подсчёт количества клеток с заданным значением
-    private int countValue(int val) {
-        int count = 0;
-        for (int[] row : data) {
-            for (int cell : row) {
-                if (cell == val) count++;
-            }
-        }
-        return count;
-    }
+
 
     // Метод для получения иконки по значению (оставляем ваш)
     private Image getIconByValue(int value) {
@@ -140,11 +131,6 @@ public class AnimatedHumanInField extends JPanel {
             case 4 -> iconRecovered;
             default -> null;
         };
-    }
-
-    // Метод для обновления тика
-    public void setTick(int tick) {
-        this.tick = tick;
     }
 
     /**
