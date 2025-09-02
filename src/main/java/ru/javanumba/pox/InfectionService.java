@@ -6,62 +6,73 @@ public class InfectionService {
 
     public static void checkInfected(int[][] field, List<Human> humans) {
 
-        int susceptible = InfectionStatus.SUSCEPTIBLE.getColor();
+        int susceptible = InfectionStatus.SUSCEPTIBLE.getIndex();
 
-        List<Human> infectedHumans = humans.stream().filter(human -> human.getParameters().getInfectionStatus() == InfectionStatus.INFECTIOUS).toList();
+        List<Human> infectedHumans = humans.stream().filter(human -> human.getInfectionsParams().getInfectionStatus() == InfectionStatus.INFECTIOUS).toList();
 
-        for (Human human : infectedHumans) {
-            int cellsInfected = human.getParameters().getInfectionRadius();
+        for (Human infectedHuman : infectedHumans) {
+            int cellsInfected = infectedHuman.getInfectionsParams().getInfectionRadius();
 
-            int leftTopX = Math.max(human.getParameters().getPositionX() - cellsInfected, 0);
-            int leftTopY = Math.max(human.getParameters().getPositionY() - cellsInfected, 0);
-            int rightBottomX = Math.min(human.getParameters().getPositionX() + cellsInfected, field[0].length - 1);
-            int rightBottomY = Math.min(human.getParameters().getPositionY() + cellsInfected, field.length - 1);
+            int leftTopX = Math.max(infectedHuman.getPosition().getPositionX() - cellsInfected, 0);
+            int leftTopY = Math.max(infectedHuman.getPosition().getPositionY() - cellsInfected, 0);
+            int rightBottomX = Math.min(infectedHuman.getPosition().getPositionX() + cellsInfected, field[0].length - 1);
+            int rightBottomY = Math.min(infectedHuman.getPosition().getPositionY() + cellsInfected, field.length - 1);
 
             for (int i = leftTopY; i <= rightBottomY; i++) {
                 for (int j = leftTopX; j <= rightBottomX; j++) {
+                    //вычитаем из радиуса угловые точки
+                    if (isCornerPoint(leftTopX, leftTopY, rightBottomX, rightBottomY, j, i)) {
+                        break;
+                    }
+
                     if (field[i][j] == susceptible) {
-
-                        if (i==leftTopY && j==leftTopX || i==rightBottomY && j==rightBottomX ||
-                                i==leftTopY && j==rightBottomX || i==rightBottomY && j==leftTopX) {
-                            System.out.println("BadRadius");
-                            break;
-                        }
-
-                        // если не кашляет то другого проверяем
-                        System.out.println("Есть разносчик");
-                        if (!human.getParameters().isCough()) {
-                            System.out.println("Не кашляет сейчас");
-                            break;
-                        } else {
-                            System.out.println("Кашляет");
-                        }
-
-                        //заражаем
-                        for (Human currentSuceptibleHuman : humans){
-                            if (currentSuceptibleHuman.getParameters().getInfectionStatus() == InfectionStatus.SUSCEPTIBLE) {
-                                if (currentSuceptibleHuman.getParameters().getPositionX() == j && currentSuceptibleHuman.getParameters().getPositionY() == i) {
-                                    if (currentSuceptibleHuman.getParameters().isBreath()){
-                                        currentSuceptibleHuman.getParameters().setInfectionStatus(InfectionStatus.INFECTED);
-                                        System.out.println("====================================================заразили");
-                                        System.out.println("Позиция Подверженного: x=" + j + " y=" + i );
-                                        System.out.println("Позиция заражающего: x=" + human.getParameters().getPositionX() + " y=" + human.getParameters().getPositionY());
-                                    } else {
-                                        System.out.println("==================================================== мог бы заразится но не дышал и не заразился");
-                                    }
-                                    break;
-                                }
-                            }
-                        }
+                        tryToInfect(humans, infectedHuman, j, i);
                     }
                 }
             }
         }
     }
 
-    public static void updateStatusOfInfection(List<Human> humans) {
-        for (Human human : humans) {
-            human.updateInfectionStatus();
+    //угловая ли точка
+    private static boolean isCornerPoint(int leftTopX, int leftTopY, int rightBottomX, int rightBottomY, int currentPointX, int currentPointY) {
+        return currentPointX == leftTopX && currentPointY == leftTopY ||
+                currentPointX == rightBottomX && currentPointY == rightBottomY ||
+                currentPointX == rightBottomX && currentPointY == leftTopY ||
+                currentPointX == leftTopX && currentPointY == rightBottomY;
+    }
+
+    private static void tryToInfect(List<Human> humans, Human  infectingHuman, int positionX, int positionY) {
+        // если не кашляет то другого проверяем
+        System.out.println("InfectingHuman id=" + infectingHuman.getId());
+        if (!infectingHuman.getInfectionsParams().isCough()) {
+            System.out.println("Не кашляет, не может заражать");
+            return;
+        } else {
+            System.out.println("Кашляет, может заразить");
         }
+        //перебираем всех подверженных людей
+        for (Human currentSuceptibleHuman : humans){
+            if (isFitPosition(currentSuceptibleHuman, positionX, positionY) && humanIsSusceptible(currentSuceptibleHuman)) {
+                System.out.println("Позиция подверженного: x=" + positionX + " y=" + positionY);
+                System.out.println("Позиция заражающего: x=" + infectingHuman.getPosition().getPositionX() + " y=" + infectingHuman.getPosition().getPositionY());
+                if (currentSuceptibleHuman.getInfectionsParams().isBreath()) {
+                    currentSuceptibleHuman.getInfectionsParams().setInfectionStatus(InfectionStatus.INFECTED);
+                    System.out.println("Human id=" + currentSuceptibleHuman.getId() + " **Заразился** ");
+                } else {
+                    System.out.println("Human id="  + currentSuceptibleHuman.getId() + " ++Hе заразился, так как не дышал++");
+                }
+                System.out.println("<<========================>>");
+                return;
+            }
+        }
+        System.out.println("<<========================>>");
+    }
+
+    private static boolean isFitPosition (Human human, int positionX, int positionY) {
+        return human.getPosition().getPositionX() == positionX && human.getPosition().getPositionY() == positionY;
+    }
+
+    private static boolean humanIsSusceptible(Human human){
+        return human.getInfectionsParams().getInfectionStatus() == InfectionStatus.SUSCEPTIBLE;
     }
 }

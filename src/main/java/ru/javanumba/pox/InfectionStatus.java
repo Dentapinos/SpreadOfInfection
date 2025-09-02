@@ -10,19 +10,19 @@ public enum InfectionStatus {
     RECOVERED("выздоровевший (переболевший и восстановившийся)", 4);
 
     private final String description;
-    private final int color;
+    private final int index;
 
-    InfectionStatus(String description, int color) {
+    InfectionStatus(String description, int index) {
         this.description = description;
-        this.color = color;
+        this.index = index;
     }
 
     public String getDescription() {
         return description;
     }
 
-    public int getColor() {
-        return color;
+    public int getIndex() {
+        return index;
     }
 }
 

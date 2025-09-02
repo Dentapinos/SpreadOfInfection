@@ -2,8 +2,9 @@ package ru.javanumba.pox;
 
 import lombok.AccessLevel;
 import lombok.Data;
-import lombok.Getter;
 import lombok.Setter;
+
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Класс, представляющий человека с параметрами и состоянием.
@@ -11,49 +12,67 @@ import lombok.Setter;
 @Data
 public class Human {
 
-    private static long countHumans = 1;
+    private static final AtomicLong countHumans = new AtomicLong(1);
     private final long id;
+
     @Setter(AccessLevel.NONE)
     private int currentTickAfterInfection = 0;
 
-    @Getter(AccessLevel.NONE)
-    private final MovementService movementService;
-    private final ParametersHuman parameters;
+    private final InfectionsParams infectionsParams;
+    private final Position position;
 
-    public Human(ParametersHuman parametersHuman, int[][] field) {
-        this.id = countHumans++;
-        this.parameters = parametersHuman;
+    private final MovementService movementService;
+
+    private int currentSpeed = 1;                // Количество шагов за один ход
+
+    public Human(InfectionsParams infectionsParams, Position position, int[][] field) {
+        this.id = countHumans.getAndIncrement();
+        this.infectionsParams = infectionsParams;
+        this.position = position;
         this.movementService = new MovementService(this, field);
+        initCurrentTickAfterInfection();
     }
 
     /**
      * Выполняет движение человека.
      */
-    public void move(){
-        movementService.move();
+    public void move() {
+        Direction direction = getRandomDirection();
+        movementService.move(direction);
     }
 
     /**
-     * Увеличивает количество тиков с момента инфицирования до полного выздоровления
+     * Обновляет состояние человека: увеличивает тик и меняет статус при необходимости.
      */
-    public void incrementCurrentTick(){
-        if (parameters.getInfectionStatus() == InfectionStatus.INFECTED || parameters.getInfectionStatus() == InfectionStatus.INFECTIOUS){
+    public void updateState() {
+        if (infectionsParams.isInfectedOrInfectious()) {
             currentTickAfterInfection++;
+            infectionsParams.updateInfectionStatus(currentTickAfterInfection);
         }
     }
 
     /**
-     * Обновляет статус инфицирования
+     * Попытка ускориться. Увеличивает скорость на 1, максимум до 3.
      */
-    public void updateInfectionStatus() {
-        if (parameters.getInfectionStatus() == InfectionStatus.INFECTED){
-            if (currentTickAfterInfection > parameters.getIncubationTime()){
-                parameters.setInfectionStatus(InfectionStatus.INFECTIOUS);
-            }
-        } else if (parameters.getInfectionStatus() == InfectionStatus.INFECTIOUS){
-            if (currentTickAfterInfection > parameters.getRecoveryTime()){
-                parameters.setInfectionStatus(InfectionStatus.RECOVERED);
-            }
+    public void tryAccelerate() {
+        if (infectionsParams.getPersonalRandomBehaviorGenerator().nextDouble() <= infectionsParams.getAccelerationDivisor() && currentSpeed < 3) {
+            currentSpeed++;
+        }
+    }
+
+    private Direction getRandomDirection() {
+        int directionIndex = infectionsParams.getPersonalRandomBehaviorGenerator()
+                .nextInt(Direction.values().length);
+        return Direction.values()[directionIndex];
+    }
+
+    public int getIndexInfection(){
+        return infectionsParams.getInfectionStatus().getIndex();
+    }
+
+    private void initCurrentTickAfterInfection(){
+        if (infectionsParams.getInfectionStatus().equals(InfectionStatus.INFECTIOUS)) {
+            currentTickAfterInfection = Settings.INCUBATION_TIME + 1;
         }
     }
 }

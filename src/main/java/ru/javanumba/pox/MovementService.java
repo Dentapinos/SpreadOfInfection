@@ -9,14 +9,7 @@ public class MovementService {
 
     private final Human human;
     private final int[][] field;
-    private final Random rand = new Random();
 
-    /**
-     * Конструктор сервиса движения.
-     *
-     * @param human человек, которым управляет сервис
-     * @param field поле
-     */
     public MovementService(Human human, int[][] field) {
         this.human = human;
         this.field = field;
@@ -26,15 +19,12 @@ public class MovementService {
      * Пытается сдвинуть человека в случайном направлении,
      * если целевая клетка доступна и в пределах поля.
      */
-    public void move() {
-        Direction direction = getRandomDirection();
+    public void move(Direction direction) {
+        int currentX = human.getPosition().getPositionX();
+        int currentY = human.getPosition().getPositionY();
 
-        setAcceleration();
-
-        int currentX = human.getParameters().getPositionX();
-        int currentY = human.getParameters().getPositionY();
-
-        int steps = human.getParameters().getCurrentSpeed(); // количество шагов за один ход
+        human.tryAccelerate();
+        int steps = human.getCurrentSpeed(); // количество шагов за один ход
 
         int newX = currentX;
         int newY = currentY;
@@ -48,33 +38,17 @@ public class MovementService {
                 newY = nextY;
             } else {
                 // Столкновение или граница — остановиться на последней доступной позиции
-                human.getParameters().setAccelerationDivisor(1);
+                human.setCurrentSpeed(1);
                 break;
             }
         }
 
         if (newX != currentX || newY != currentY) {
-            human.getParameters().updateOldPositionX();
-            human.getParameters().updateOldPositionY();
-            human.getParameters().setPositionX(newX);
-            human.getParameters().setPositionY(newY);
+            human.getPosition().updatePosition(newX, newY);
             FieldUtils.setHumanInPosition(human, field);
         } else {
-            human.getParameters().setOldPositionX(FieldUtils.UNUSED_VALUE);
-            human.getParameters().setOldPositionY(FieldUtils.UNUSED_VALUE);
-        }
-    }
-
-    //добавляем ускорение
-    private void setAcceleration(){
-        //ускорится ли
-        if (human.getParameters().getAccelerationDivisor() == 1){
-            int probability = (int) (rand.nextDouble() * 10);
-            switch (probability / 3){
-                case 1 -> human.getParameters().setAccelerationDivisor(human.getParameters().getAccelerationDivisor() + 1);
-                case 2 -> human.getParameters().setAccelerationDivisor(human.getParameters().getAccelerationDivisor() + 2);
-                case 3 -> human.getParameters().setAccelerationDivisor(human.getParameters().getAccelerationDivisor() + 3);
-            }
+            human.getPosition().setOldPositionX(FieldUtils.UNUSED_VALUE);
+            human.getPosition().setOldPositionY(FieldUtils.UNUSED_VALUE);
         }
     }
 
@@ -98,16 +72,6 @@ public class MovementService {
      */
     private boolean isWithinBounds(int x, int y) {
         return x >= 0 && x < field[0].length && y >= 0 && y < field.length;
-    }
-
-    /**
-     * Возвращает случайное направление из перечисления Direction.
-     *
-     * @return случайное направление
-     */
-    private Direction getRandomDirection() {
-        int directionIndex = rand.nextInt(Direction.values().length);
-        return Direction.values()[directionIndex];
     }
 }
 

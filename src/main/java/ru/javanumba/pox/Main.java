@@ -2,6 +2,7 @@ package ru.javanumba.pox;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Основной класс для запуска симуляции движения людей в двумерном пространстве.
@@ -36,7 +37,6 @@ public class Main {
             Thread.sleep(TICK_SIZE);
             moving(tick, field);
             InfectionService.checkInfected(field, humans);
-            InfectionService.updateStatusOfInfection(humans);
         }
     }
 
@@ -47,7 +47,12 @@ public class Main {
      * @return список людей
      */
     private static List<Human> getHumans(int[][] field) {
-        ParametersHuman parametersHuman1 = new ParametersHuman(
+        Random randomForHuman1 = new Random(1228);
+        Random randomForHuman2 = new Random(1222);
+        Random randomForHuman3 = new Random(1223);
+        Random randomForHuman4 = new Random(1224);
+
+        InfectionsParams infectionsParams1 = new InfectionsParams(
                 InfectionStatus.SUSCEPTIBLE,
                 0.3,
                 0.8,
@@ -55,12 +60,10 @@ public class Main {
                 2,
                 Settings.RECOVERY_TIME,
                 Settings.INCUBATION_TIME,
-                0,
-                0,
-                1221
+                randomForHuman1
         );
 
-        ParametersHuman parametersHuman2 = new ParametersHuman(
+        InfectionsParams infectionsParams2 = new InfectionsParams(
                 InfectionStatus.INFECTED,
                 0.3,
                 0.8,
@@ -68,12 +71,10 @@ public class Main {
                 2,
                 Settings.RECOVERY_TIME,
                 Settings.INCUBATION_TIME,
-                MAX_COLS -1,
-                0,
-                1222
+                randomForHuman2
         );
 
-        ParametersHuman parametersHuman3 = new ParametersHuman(
+        InfectionsParams infectionsParams3 = new InfectionsParams(
                 InfectionStatus.INFECTIOUS,
                 0.3,
                 0.8,
@@ -81,12 +82,10 @@ public class Main {
                 2,
                 Settings.RECOVERY_TIME,
                 Settings.INCUBATION_TIME,
-                0,
-                MAX_ROWS - 1,
-                1223
+                randomForHuman3
         );
 
-        ParametersHuman parametersHuman4 = new ParametersHuman(
+        InfectionsParams infectionsParams4 = new InfectionsParams(
                 InfectionStatus.RECOVERED,
                 0.3,
                 0.8,
@@ -94,15 +93,18 @@ public class Main {
                 2,
                 Settings.RECOVERY_TIME,
                 Settings.INCUBATION_TIME,
-                MAX_COLS -1,
-                MAX_ROWS - 1,
-                1222
+                randomForHuman4
         );
 
-        Human human1 = new Human(parametersHuman1, field);
-        Human human2 = new Human(parametersHuman2, field);
-        Human human3 = new Human(parametersHuman3, field);
-        Human human4 = new Human(parametersHuman4, field);
+        Position human1Position = new Position(0, 0);
+        Position human2Position = new Position(MAX_COLS -1, 0);
+        Position human3Position = new Position(0, MAX_ROWS - 1);
+        Position human4Position = new Position(MAX_COLS -1,MAX_ROWS - 1);
+
+        Human human1 = new Human(infectionsParams1, human1Position, field);
+        Human human2 = new Human(infectionsParams2, human2Position, field);
+        Human human3 = new Human(infectionsParams3, human3Position, field);
+        Human human4 = new Human(infectionsParams4, human4Position, field);
 
         return new ArrayList<>(List.of(human1, human2, human3, human4));
     }

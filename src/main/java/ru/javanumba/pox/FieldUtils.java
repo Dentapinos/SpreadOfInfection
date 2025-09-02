@@ -21,16 +21,24 @@ public class FieldUtils {
                 field[i][j] = 0;
             }
         }
-        installAnObstacle(1, 1, 2, 2, field);
-        installAnObstacle(5, 5, 15, 8, field);
+        installAnObstacle(1, 1, 2, 2, field, -1);
+        installAnObstacle(5, 5, 15, 8, field, -1);
         return field;
     }
 
-
-    public static void installAnObstacle(int leftTopPointX,int leftTopPointY, int rightDownPointX, int rightDownPointY, int[][] field){
+    /**
+     * Заполняет прямоугольную область указанным значением
+     * @param leftTopPointX верхняя левая координата по X
+     * @param leftTopPointY верхняя левая координата по Y
+     * @param rightDownPointX нижняя правая координата по X
+     * @param rightDownPointY нижняя правая координата по Y
+     * @param field массив для заполнения
+     * @param fillValue значение, которым необходимо заполнить прямоугольную область
+     */
+    public static void installAnObstacle(int leftTopPointX,int leftTopPointY, int rightDownPointX, int rightDownPointY, int[][] field, int fillValue){
         for (int i = leftTopPointY; i <= rightDownPointY; i++) {
             for (int j = leftTopPointX; j <= rightDownPointX; j++) {
-                field[i][j] = -1;
+                field[i][j] = fillValue;
             }
         }
     }
@@ -44,7 +52,11 @@ public class FieldUtils {
         for (int[] row : field) {
             for (int cell : row) {
                 if (cell != 0) {
-                    System.out.print("\u001b[32m" + cell + "\u001b[0m ");
+                    if (cell < 0) {
+                        System.out.print("\u001b[32m" + cell + "\u001b[0m ");
+                    } else {
+                        System.out.print("\u001b[32m" + cell + "\u001b[0m  ");
+                    }
                 } else {
                     System.out.print(cell + "  ");
                 }
@@ -62,10 +74,10 @@ public class FieldUtils {
      * @param field двумерное пространство
      */
     public static void setHumanInPosition(Human human, int[][] field) {
-        if (human.getParameters().getOldPositionX() != UNUSED_VALUE && human.getParameters().getOldPositionY() != UNUSED_VALUE) {
-            field[human.getParameters().getOldPositionY()][human.getParameters().getOldPositionX()] = 0;
+        if (human.getPosition().getOldPositionX() != UNUSED_VALUE && human.getPosition().getOldPositionY() != UNUSED_VALUE) {
+            field[human.getPosition().getOldPositionY()][human.getPosition().getOldPositionX()] = 0;
         }
-        field[human.getParameters().getPositionY()][human.getParameters().getPositionX()] = human.getParameters().getColorIndex();
+        field[human.getPosition().getPositionY()][human.getPosition().getPositionX()] = human.getIndexInfection();
     }
 }
 
