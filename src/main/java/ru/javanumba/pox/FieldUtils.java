@@ -21,8 +21,7 @@ public class FieldUtils {
                 field[i][j] = 0;
             }
         }
-        installAnObstacle(1, 1, 2, 2, field, -1);
-        installAnObstacle(5, 5, 15, 8, field, -1);
+        installAnObstacle(3, 1, 7, 2, field, -1);
         return field;
     }
 
