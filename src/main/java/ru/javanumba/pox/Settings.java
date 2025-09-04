@@ -22,6 +22,8 @@ public class Settings {
     public static final int INFECTED = 1; //количество людей зараженных
     public static final int INFECTIOUS = 1; //количество людей заразных(могут заражать других)
     public static final int RECOVERED = 1; //количество выздоровевших(имеют иммунитет и не заразятся)
+    public static final int MAX_INFECTION_RADIUS = 2;
+    public static final int MAX_SPEED = 2;
 
     //Можно узнать размер экрана
     private void sizeMonitor(){

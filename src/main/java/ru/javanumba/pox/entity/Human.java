@@ -59,7 +59,7 @@ public class Human {
      * Попытка ускориться. Увеличивает скорость на 1, максимум до 3.
      */
     public void tryAccelerate() {
-        if (infectionsParams.getPersonalRandomBehaviorGenerator().nextDouble() <= infectionsParams.getAccelerationDivisor() && currentSpeed < 3) {
+        if (infectionsParams.getPersonalRandomBehaviorGenerator().nextDouble() <= infectionsParams.getAccelerationDivisor() && currentSpeed < Settings.MAX_SPEED) {
             currentSpeed++;
         }
     }
