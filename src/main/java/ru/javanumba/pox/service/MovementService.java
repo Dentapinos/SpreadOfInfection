@@ -22,10 +22,8 @@ public class MovementService {
     /**
      * Перемещает человека в указанном направлении на количество шагов, равное его текущей скорости.
      * Обновляет координаты поэтапно, проверяя границы и столкновения на каждом шаге.
-     * Если движение невозможно, сбрасывает скорость до 1 и останавливается.
-     * @param direction направление движения
      */
-    public void move(Direction direction) {
+    public void move() {
         int currentX = human.getPosition().getPositionX();
         int currentY = human.getPosition().getPositionY();
 
@@ -36,8 +34,8 @@ public class MovementService {
         int newY = currentY;
 
         for (int i = 1; i <= steps; i++) {
-            int nextX = newX + direction.getDx();
-            int nextY = newY + direction.getDy();
+            int nextX = newX + human.getCurrentDirection().getDx();
+            int nextY = newY + human.getCurrentDirection().getDy();
 
             if (canMoveTo(nextX, nextY)) {
                 newX = nextX;

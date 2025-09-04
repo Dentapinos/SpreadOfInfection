@@ -1,6 +1,7 @@
 package ru.javanumba.pox.entity;
 
 import lombok.Data;
+import ru.javanumba.pox.Settings;
 import ru.javanumba.pox.enums.InfectionStatus;
 
 import java.util.Random;
@@ -29,6 +30,7 @@ public class InfectionsParams {
         this.coughThreshold = coughThreshold;
         this.breathThreshold = breathThreshold;
         this.accelerationDivisor = accelerationDivisor;
+        if (infectionRadius > Settings.MAX_INFECTION_RADIUS) throw new IllegalArgumentException("infectionRadius больше допустимого " + Settings.MAX_INFECTION_RADIUS);
         this.infectionRadius = infectionRadius;
         this.recoveryTime = recoveryTime;
         this.incubationTime = incubationTime;

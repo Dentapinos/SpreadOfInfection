@@ -258,12 +258,12 @@ public class HumanGenerator {
 
     /**
      * Генерирует случайное значение радиуса инфекции для человека.
-     * Значение находится в диапазоне [1, 2].
+     * Значение находится в диапазоне от 1 до {@code MAX_INFECTION_RADIUS} (включительно).
      *
      * @return случайное значение радиуса инфекции
      */
     private static int getInfectionRadius() {
-        return random.nextInt(2) + 1;
+        return random.nextInt(Settings.MAX_INFECTION_RADIUS) + 1;
     }
 
     /**

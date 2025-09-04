@@ -28,12 +28,14 @@ public class Human {
     private final MovementService movementService;
 
     private int currentSpeed = 1;                // Количество шагов за один ход
+    private Direction currentDirection;
 
     public Human(InfectionsParams infectionsParams, Position position, int[][] field) {
         this.id = countHumans.getAndIncrement();
         this.infectionsParams = infectionsParams;
         this.position = position;
         this.movementService = new MovementService(this, field);
+        this.currentDirection = getRandomDirection();
         initCurrentTickAfterInfection();
     }
 
@@ -41,8 +43,9 @@ public class Human {
      * Выполняет движение человека.
      */
     public void move() {
-        Direction direction = getRandomDirection();
-        movementService.move(direction);
+        tryAccelerate();
+        tryToContinueMovingTowards();
+        movementService.move();
     }
 
     /**
@@ -59,8 +62,14 @@ public class Human {
      * Попытка ускориться. Увеличивает скорость на 1, максимум до 3.
      */
     public void tryAccelerate() {
-        if (infectionsParams.getPersonalRandomBehaviorGenerator().nextDouble() <= infectionsParams.getAccelerationDivisor() && currentSpeed < 3) {
+        if (infectionsParams.getPersonalRandomBehaviorGenerator().nextDouble() <= infectionsParams.getAccelerationDivisor() && currentSpeed < Settings.MAX_SPEED) {
             currentSpeed++;
+        }
+    }
+
+    public void tryToContinueMovingTowards(){
+        if (infectionsParams.getPersonalRandomBehaviorGenerator().nextDouble() > infectionsParams.getAccelerationDivisor()) {
+           currentDirection = getRandomDirection();
         }
     }
 
