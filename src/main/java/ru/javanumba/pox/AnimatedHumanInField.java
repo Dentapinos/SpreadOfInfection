@@ -1,5 +1,7 @@
 package ru.javanumba.pox;
 
+import ru.javanumba.pox.utils.FieldUtils;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.Objects;

@@ -1,7 +1,11 @@
-package ru.javanumba.pox;
+package ru.javanumba.pox.entity;
 
 import lombok.Data;
+import ru.javanumba.pox.utils.FieldUtils;
 
+/**
+ * Класс, представляющий расположение человека на поле.
+ */
 @Data
 public class Position {
 

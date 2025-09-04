@@ -1,5 +1,7 @@
 package ru.javanumba.pox;
 
+import ru.javanumba.pox.entity.Human;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,7 +21,10 @@ public class Tick {
         }
     }
 
-    public void updateTick(){
+    /**
+     * Обновляет состояние всех подписанных людей (например, состояние инфекции).
+     */
+    public void updateStates(){
         for (Human human : humans) {
             human.updateState();
         }

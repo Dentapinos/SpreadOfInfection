@@ -1,4 +1,4 @@
-package ru.javanumba.pox;
+package ru.javanumba.pox.enums;
 
 /**
  * Статусы инфекции с описанием и цветовым индексом.

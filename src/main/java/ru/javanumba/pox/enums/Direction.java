@@ -1,4 +1,4 @@
-package ru.javanumba.pox;
+package ru.javanumba.pox.enums;
 
 /**
  * Перечисление направлений движения с вектором смещения.

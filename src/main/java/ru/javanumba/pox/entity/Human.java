@@ -1,8 +1,12 @@
-package ru.javanumba.pox;
+package ru.javanumba.pox.entity;
 
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.Setter;
+import ru.javanumba.pox.service.MovementService;
+import ru.javanumba.pox.Settings;
+import ru.javanumba.pox.enums.Direction;
+import ru.javanumba.pox.enums.InfectionStatus;
 
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -60,19 +64,33 @@ public class Human {
         }
     }
 
+    /**
+     * Возвращает случайное направление движения из перечисления Direction.
+     *
+     * @return случайное направление движения
+     */
     private Direction getRandomDirection() {
         int directionIndex = infectionsParams.getPersonalRandomBehaviorGenerator()
                 .nextInt(Direction.values().length);
         return Direction.values()[directionIndex];
     }
 
+    /**
+     * Возвращает индекс текущего статуса инфекции.
+     *
+     * @return индекс статуса инфекции
+     */
     public int getIndexInfection(){
         return infectionsParams.getInfectionStatus().getIndex();
     }
 
-    private void initCurrentTickAfterInfection(){
+    /**
+     * Инициализирует счетчик тиков после заражения,
+     * если человек находится в состоянии INFECTIOUS.
+     */
+    private void initCurrentTickAfterInfection() {
         if (infectionsParams.getInfectionStatus().equals(InfectionStatus.INFECTIOUS)) {
-            currentTickAfterInfection = Settings.INCUBATION_TIME + 1;
+            currentTickAfterInfection = infectionsParams.getIncubationTime() + 1;
         }
     }
 }

@@ -2,7 +2,7 @@ package ru.javanumba;
 
 
 import org.junit.Test;
-import ru.javanumba.pox.FieldUtils;
+import ru.javanumba.pox.utils.FieldUtils;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;

@@ -1,6 +1,7 @@
-package ru.javanumba.pox;
+package ru.javanumba.pox.entity;
 
 import lombok.Data;
+import ru.javanumba.pox.enums.InfectionStatus;
 
 import java.util.Random;
 
@@ -34,20 +35,28 @@ public class InfectionsParams {
         this.personalRandomBehaviorGenerator = personalRandomBehaviorGenerator;
     }
 
+    /**
+     * Определяет, происходит ли кашель в текущем тике.
+     *
+     * @return true, если кашель происходит, иначе false
+     */
     public boolean isCough() {
         return personalRandomBehaviorGenerator.nextDouble() <= coughThreshold;
     }
 
+    /**
+     * Определяет, происходит ли дыхание в текущем тике.
+     *
+     * @return true, если дыхание происходит, иначе false
+     */
     public boolean isBreath() {
         return personalRandomBehaviorGenerator.nextDouble() <= breathThreshold;
     }
 
-    public int getColorIndex() {
-        return infectionStatus.getIndex();
-    }
-
     /**
      * Проверяет, заражён ли человек (статус INFECTED или INFECTIOUS).
+     *
+     * @return true, если человек заражён или заразен, иначе false
      */
     public boolean isInfectedOrInfectious() {
         return infectionStatus == InfectionStatus.INFECTED || infectionStatus == InfectionStatus.INFECTIOUS;
@@ -55,6 +64,8 @@ public class InfectionsParams {
 
     /**
      * Обновляет статус инфекции в зависимости от количества тиков после заражения.
+     *
+     * @param currentTickAfterInfection количество тиков после заражения
      */
     public void updateInfectionStatus(int currentTickAfterInfection) {
         if (infectionStatus == InfectionStatus.INFECTED && currentTickAfterInfection > incubationTime) {
